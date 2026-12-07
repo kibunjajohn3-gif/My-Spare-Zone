@@ -80,6 +80,7 @@ import {
   type BrowserNotificationState,
 } from './utils/chatNotifications';
 
+const isInAppBrowser = /TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
 const CART_STORAGE_KEY = 'msz_shopping_cart_v1';
 const LEGACY_ORDER_HISTORY_STORAGE_KEY = 'msz_order_history_v1';
 const USER_ORDER_HISTORY_PREFIX = 'msz_order_history_v2_';
