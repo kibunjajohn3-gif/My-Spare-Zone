@@ -1478,18 +1478,18 @@ export default function App() {
   ]);
 
   return (
-    {isInAppBrowser && (
-        <div style={{ background: "#000", color: "#fff", padding: "12px", textAlign: "center", fontSize: "14px" }}>
-            You're viewing in TikTok browser. Some pictures won't load here.
-                <br />
-                    <a href="https://my-spare-zone.onrender.com" target="_blank" rel="noreferrer"
-                           style={{ color: "#FF6B00", fontWeight: "bold", textDecoration: "underline" }}>
-                                  Tap here to open in Chrome
-                                      </a>
-                                        </div>
-                                        )}
-    )}
     <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-slate-900">
+      {isInAppBrowser && (
+          <div style={{ background: "#000", color: "#fff", padding: "12px", textAlign: "center", fontSize: "14px" }}>
+              You're viewing in TikTok browser. Some pictures won't load here.
+                  <br />
+                      <a href="https://my-spare-zone.onrender.com" target="_blank" rel="noreferrer"
+                             style={{ color: "#FF6B00", fontWeight: "bold", textDecoration: "underline" }}>
+                                    Tap here to open in Chrome
+                                        </a>
+                                          </div>
+                                          )}
+      )}
       <SeoMetadata
         activePage={activePage}
         selectedCategory={selectedCategory}
