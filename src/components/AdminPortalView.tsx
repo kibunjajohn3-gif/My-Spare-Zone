@@ -574,22 +574,30 @@ export function AdminPortalView({
     }
   };
 
-  const readImageFile = (file: File, onLoaded: (result: string) => void, onError: (msg: string) => void) => {
-    if (!file.type.startsWith('image/')) {
-      onError('Please choose an image file (PNG, JPG, WEBP, or GIF).');
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      onError('Image file must be under 10 MB.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        onLoaded(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
+  const readImageFile = async (file: File, onLoaded: (result: string) => void, onError: (msg: string) => void) => {
+      if (file.size > 10 * 1024 * 1024) {
+          onError("Image file must be under 10 MB.");
+              return;
+                }
+                  try {
+                      const formData = new FormData();
+                          formData.append("file", file);
+                              formData.append("upload_preset", "My-Spare-Zone");
+
+                                  const res = await fetch("https://api.cloudinary.com/v1_1/abqvqbtl/image/upload", {
+                                        method: "POST",
+                                              body: formData,
+                                                  });
+
+                                                      const data = await res.json();
+                                                          if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+
+                                                              onLoaded(data.secure_url);
+                                                                } catch (e: any) {
+                                                                    onError(e.message || "Upload failed");
+                                                                      }
+                                                                      };
+  }
   };
 
   const appendCreateImage = (src: string) => {
