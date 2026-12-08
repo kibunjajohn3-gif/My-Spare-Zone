@@ -392,7 +392,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(
+      window.rage.setItem(
         RECENTLY_VIEWED_STORAGE_KEY,
         JSON.stringify(recentlyViewedParts),
       );
@@ -1489,7 +1489,6 @@ export default function App() {
                                         </a>
                                           </div>
                                           )}
-      )}
       <SeoMetadata
         activePage={activePage}
         selectedCategory={selectedCategory}
