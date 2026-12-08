@@ -597,9 +597,6 @@ export function AdminPortalView({
                                                                     onError(e.message || "Upload failed");
                                                                       }
                                                                       };
-  }
-  };
-
   const appendCreateImage = (src: string) => {
     setCreateImages((prev) => {
       if (prev.length >= 3) {
